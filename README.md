@@ -93,13 +93,65 @@ The following variable interpolations will be substituted if present in the endp
 - patientSearchTerm
 - location
 
+## Prerequisites
+
+Before you begin, make sure you have the following installed:
+
+- [Node.js](https://nodejs.org/) v18 or later
+- [Yarn](https://yarnpkg.com/) v1 (classic) — install with `npm install -g yarn`
+- [Git](https://git-scm.com/)
+
+## Local Development Setup
+
+1. **Fork and clone the repository:**
+
+   ```sh
+   git clone https://github.com/<your-username>/ampath-esm-dispensing-app.git
+   cd ampath-esm-dispensing-app
+   ```
+
+2. **Install dependencies:**
+
+   ```sh
+   yarn
+   ```
+
+3. **Copy the example environment file** (if present) and adjust as needed:
+
+   ```sh
+   cp example.env .env
+   ```
+
+4. **Start the development server** (proxies to the O3 demo server by default):
+
+   ```sh
+   yarn start
+   ```
+
+   To target a local OpenMRS backend instead:
+
+   ```sh
+   yarn start --backend "http://localhost:8080/" --port 8081
+   ```
+
+   Navigate to `http://localhost:8081/openmrs/spa/dispensing` once the server is running.
+
+## Available Scripts
+
+| Script | Description |
+|--------|-------------|
+| `yarn start` | Start the dev server (proxy to demo O3) |
+| `yarn build` | Production build |
+| `yarn test` | Run unit tests with Vitest |
+| `yarn test:watch` | Run unit tests in watch mode |
+| `yarn coverage` | Run tests with coverage report |
+| `yarn lint` | Lint the codebase with ESLint |
+| `yarn typescript` | Type-check with TypeScript |
+| `yarn verify` | Run lint + type-check together |
+| `yarn test-e2e` | Run end-to-end tests with Playwright |
+| `yarn extract-translations` | Extract i18n translation strings |
+
 ## Running this code
-
-First, install dependencies:
-
-```sh
-yarn
-```
 
 Start the microfrontend by running `yarn start`. By default, this will proxy requests to the demo O3 server at `https://dev3.openmrs.org`.
 
@@ -121,4 +173,24 @@ If you are unable to commit and push using Intellij, you may need to update the 
 
 ## Contributing
 
-For more information, please see the [OpenMRS Frontend Developer Documentation](https://openmrs.atlassian.net/wiki/x/sQubAQ).
+We welcome contributions! Here's how to get started:
+
+1. **Fork** this repository on GitHub and clone your fork locally (see [Local Development Setup](#local-development-setup)).
+2. **Create a feature branch** from `main`:
+
+   ```sh
+   git checkout -b feat/my-feature
+   ```
+
+3. **Make your changes**, ensuring tests pass and linting is clean:
+
+   ```sh
+   yarn verify   # runs lint + TypeScript checks
+   yarn test     # runs unit tests
+   ```
+
+4. **Commit** with a clear, descriptive message.
+5. **Push** your branch to your fork and **open a Pull Request** against the `main` branch of this repository.
+6. Fill in the PR template (if provided) and describe what you changed and why.
+
+For broader OpenMRS frontend development guidelines, see the [OpenMRS Frontend Developer Documentation](https://openmrs.atlassian.net/wiki/x/sQubAQ).
